@@ -1,0 +1,12 @@
+{
+  "name": "chatfacet-codex",
+  "version": "0.2.1",
+  "private": true,
+  "scripts": {
+    "test": "node copy/test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0",
+    "ws": "8.23.0"
+  }
+}

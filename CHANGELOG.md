@@ -1,5 +1,11 @@
 # Changelog / 更新日志
 
+## Multi-platform distribution
+
+- Browser 1.7.1 retains the extension runtime and adds platform-specific installation instructions.
+- Codex 0.2.1 provides a standalone Windows installer and a selection action for Word.
+- Antigravity 0.4.9 adds a desktop shortcut for default installations and retains the scifacet-native registration for upgrades.
+
 All notable changes to ChatFacet (formerly ChatGPT for SCI) are documented here. Dates use ISO 8601.
 
 本文件记录 ChatFacet（原 ChatGPT for SCI）的重要变更，日期使用 ISO 8601 格式。

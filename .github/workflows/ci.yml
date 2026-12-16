@@ -1,36 +1,27 @@
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v6
         with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate extension metadata
-        run: npm run validate
-
-      - name: Check JavaScript syntax
-        run: npm run check
-
-      - name: Run tests
-        run: npm test
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: |
+          npm ci --prefix apps/browser --ignore-scripts
+          npm ci --prefix apps/codex --ignore-scripts
+          npm ci --prefix apps/antigravity --ignore-scripts
+      - run: npm test
+      - run: python3 scripts/browser-zip.py dist

@@ -1,26 +1,8 @@
 {
-  "name": "chatfacet",
-  "version": "1.7.1",
-  "description": "Visual and interaction enhancements for web AI chats.",
+  "name": "chatfacet-workspace",
   "private": true,
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Vinken-y/ChatFacet.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Vinken-y/ChatFacet/issues"
-  },
-  "homepage": "https://github.com/Vinken-y/ChatFacet#readme",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "check": "node --check src/background.js && node --check src/latex-normalizer.js && node --check src/word-mathml.js && node --check src/word-text.js && node --check src/content.js && node --check src/font-settings.js && node --check src/chatgpt-fonts.js && node --check popup.js && node --check scripts/validate-extension.js",
-    "validate": "node scripts/validate-extension.js"
-  },
-  "dependencies": {
-    "katex": "0.19.0"
+    "prepare": "node scripts/sync-core.cjs",
+    "test": "node scripts/sync-core.cjs && npm --prefix apps/browser run validate && npm --prefix apps/browser run check && npm --prefix apps/browser test && npm --prefix apps/codex test && npm --prefix apps/antigravity test"
   }
 }

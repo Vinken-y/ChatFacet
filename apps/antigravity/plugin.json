@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "scifacet-native",
+  "displayName": "ChatFacet",
+  "version": "0.4.9",
+  "description": "Antigravity 原生聊天划词、可编辑 Word 公式复制、回复粗体着色、客户端字体与 NextAI 流式翻译。",
+  "logo": "assets/logo.svg"
+}

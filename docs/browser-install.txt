@@ -1,0 +1,13 @@
+ChatFacet for Browser 1.7.1
+
+1. 解压 ZIP。在 Chrome 打开 chrome://extensions，在 Edge 打开 edge://extensions。
+2. 开启开发者模式，选择「加载已解压的扩展程序」，打开含 manifest.json 的目录。
+3. 刷新聊天页面。选中一段回复，点击「复制到 Word」，在 Word 中按 Ctrl+V 并保留格式。
+
+升级时沿用原加载目录并重载扩展。浏览器扩展在本地处理复制内容。
+
+1. Extract the ZIP. Open chrome://extensions or edge://extensions.
+2. Enable Developer mode, choose Load unpacked and select the folder containing manifest.json.
+3. Refresh the chat page, select text, choose Copy to Word and paste into Word with formatting.
+
+For updates, use the existing directory and reload the extension. Copying runs locally.

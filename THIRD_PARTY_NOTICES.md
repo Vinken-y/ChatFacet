@@ -34,3 +34,9 @@ Both are licensed under SIL Open Font License 1.1.
 
 - Arimo: https://github.com/googlefonts/arimo. License: `fonts/Arimo-OFL.txt`.
 - Tinos: https://github.com/googlefonts/tinos. License: `fonts/Tinos-OFL.txt`.
+
+## Desktop packages
+
+Codex includes KaTeX and mhchem. The bundled license texts and notices are in apps/codex/copy/vendor and the shared KaTeX license is in packages/core/vendor. The installed launcher supports --licenses.
+
+Antigravity includes a Windows clipboard helper built from core/clipboard-win64.cpp, the KaTeX runtime, and code covered by apps/antigravity/THIRD-PARTY-POWERTOOLS-LICENSE.txt. The offline installer includes Node.js and its license under runtime, with npm dependencies and their distributed notices under node_modules. Dependency versions are recorded in apps/antigravity/package-lock.json.

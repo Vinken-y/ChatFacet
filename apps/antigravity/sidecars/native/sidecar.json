@@ -1,0 +1,8 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "on-failure",
+  "display_name": "ChatFacet",
+  "description": "ChatFacet 框内划词与 NextAI 流式翻译",
+  "agent_permissions": { "allows_user_interactions": false }
+}

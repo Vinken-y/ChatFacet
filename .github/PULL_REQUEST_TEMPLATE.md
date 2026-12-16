@@ -4,8 +4,7 @@
 
 ## Validation
 
-- [ ] `npm run validate`
-- [ ] `npm run check`
+- [ ] Affected platform and package version identified
 - [ ] `npm test`
 - [ ] Chrome/Edge manual check, when applicable
 - [ ] Word desktop manual check, when applicable

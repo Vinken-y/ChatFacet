@@ -1,27 +1,32 @@
-# Contributing to ChatFacet / 贡献指南
+# Build and test
 
-## English
+Use Node.js 24 and Python 3. Run these commands from the repository root. Each app has an independent lockfile.
 
-1. Fork the repository and branch from `main`.
-2. Keep changes focused and do not add telemetry, remote code, broad host permissions, machine-specific paths, or private test data.
-3. Use Conventional Commits such as `fix(word): preserve meaningful MathML spacing`.
-4. Add or update focused tests for behavior changes.
-5. Run `npm ci`, `npm run validate`, `npm run check`, and `npm test`.
-6. Open a pull request using the template and describe browser/Word validation honestly.
+~~~sh
+npm ci --prefix apps/browser --ignore-scripts
+npm ci --prefix apps/codex --ignore-scripts
+npm ci --prefix apps/antigravity --ignore-scripts
+npm test
+python scripts/browser-zip.py dist
+~~~
 
-UI changes must preserve the native selection action, support light and dark pages, and remain keyboard accessible. When changing selection controls, check both ChatGPT and Gemini, including the standalone fallback. New supported sites require the narrowest possible match pattern and representative fixtures.
+The test command runs scripts/sync-core.cjs first. Run the same script after changing shared files. It copies the LaTeX normalizer, Word MathML converter and KaTeX from packages/core into the host layouts. Browser and Codex share word-text.js. Antigravity retains its handling of CSS italics and vertical alignment. Generated files are ignored by Git. The unpacked browser root is apps/browser after synchronization.
 
-KaTeX updates are manual because the extension vendors `src/vendor/katex.min.js`. Update the exact dependency and lockfile, copy the official distribution file and license, update `THIRD_PARTY_NOTICES.md`, then run the full security and Word-output regression suite.
+## Windows packages
 
-## 中文
+Use Windows x64, Windows PowerShell 5.1 and .NET Framework 4.8. For Antigravity use signed Node.js 24.15.0 x64, MSVC x64 Build Tools, Windows SDK, Python with PyMuPDF and Pillow. The packer checks npm archive integrity, the Node binary and the license. Keep the npm cache used by npm ci. Supply empty absolute work and output folders. The helper is compiled if the pinned release binary is unavailable.
 
-1. Fork 仓库并从 `main` 创建分支。
-2. 保持改动聚焦，不得加入遥测、远程代码、宽泛站点权限、本机路径或私人测试数据。
-3. 使用 Conventional Commits，例如 `fix(word): preserve meaningful MathML spacing`。
-4. 行为发生变化时补充或更新对应测试。
-5. 运行 `npm ci`、`npm run validate`、`npm run check` 和 `npm test`。
-6. 按模板提交 Pull Request，并如实说明浏览器与 Word 验证范围。
+~~~powershell
+$work = (New-Item -ItemType Directory -Path ./dist/work).FullName
+$out = (New-Item -ItemType Directory -Path ./dist/packages).FullName
+$codex = (New-Item -ItemType Directory -Path "$work/codex").FullName
+node scripts/sync-core.cjs
+& ./apps/codex/build.ps1 -WorkDir $codex
+$verify = (Resolve-Path ./apps/codex/verify.cjs).Path
+Push-Location $codex
+try { node $verify } finally { Pop-Location }
+& ./apps/antigravity/setup/build.ps1 -Work "$work/agy" -Output $out
+python apps/antigravity/setup/verify.py "$out/ChatFacet-Antigravity-Setup-0.4.9-win-x64.exe" "$work/agy"
+~~~
 
-UI 改动必须保留原生选区操作，支持浅色与深色页面，并可通过键盘操作。修改选区工具时，分别检查 ChatGPT、Gemini 及独立按钮回退。新增站点时应使用尽可能窄的匹配规则，并提供代表性测试页面。
-
-KaTeX 更新必须人工完成，因为扩展会内置 `src/vendor/katex.min.js`。更新精确依赖与锁文件后，还需同步官方发行文件和许可证、更新 `THIRD_PARTY_NOTICES.md`，并重新运行完整安全与 Word 输出回归测试。
+The Codex distribution is the setup executable with the launcher embedded. The Antigravity setup verifier creates marked profiles inside the work directory. Use synthetic text for issues, tests and images. Never include account data, private conversations, local paths, service credentials or settings. See [release checks](docs/RELEASE_PROCESS.md).

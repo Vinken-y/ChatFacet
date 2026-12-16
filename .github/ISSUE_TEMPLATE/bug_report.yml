@@ -12,12 +12,12 @@ body:
   - type: input
     attributes:
       label: ChatFacet version
-      description: The version is shown in the extension popup.
+      description: Include the platform and the version shown in the download name.
     validations:
       required: true
   - type: input
     attributes:
-      label: Browser and version
+      label: Browser or desktop client and version
       placeholder: Chrome 000 on Windows 11
     validations:
       required: true

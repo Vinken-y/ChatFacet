@@ -1,27 +1,9 @@
-# ChatFacet Security Policy / 安全政策
+# Security / 安全报告
 
-## Supported versions / 支持版本
+Use the repository's Security tab to report a vulnerability privately. Include the host, versions and a synthetic reproduction. Exclude chats, tokens, local paths, settings, diagnostic endpoint addresses and personal data.
 
-| Version | Supported |
-| --- | --- |
-| [Latest stable release](https://github.com/Vinken-y/ChatFacet/releases/latest) | Yes |
-| Older releases and development builds | Upgrade before reporting |
+请通过仓库 Security 页私下报告安全问题，附平台、版本和模拟复现步骤。请勿提交真实对话、令牌、本机路径、设置、调试地址或个人信息。
 
-| 版本 | 是否支持 |
-| --- | --- |
-| [最新正式版](https://github.com/Vinken-y/ChatFacet/releases/latest) | 是 |
-| 旧版本和开发构建 | 请先升级再报告 |
+Use the desktop launchers only on trusted devices. Local debugging may expose client contents to other programs on the same computer. Exit the client fully to end the session. Use the original shortcut to launch without the additional debugging flags. Verify the package digest before running an installer.
 
-## Reporting a vulnerability / 报告安全问题
-
-Use GitHub's private [Report a vulnerability](https://github.com/Vinken-y/ChatFacet/security/advisories/new) form. Do not disclose a suspected vulnerability in a public issue before a fix is available.
-
-请通过 GitHub 的[安全问题报告表单](https://github.com/Vinken-y/ChatFacet/security/advisories/new)私下提交。修复发布前，请勿在公开 Issue 中披露疑似漏洞。
-
-Include the affected version, browser/Word versions, reproduction steps, expected impact, and a minimal formula when safe. Never attach private conversations, authentication data, browser profiles, or confidential documents.
-
-请提供受影响版本、浏览器/Word 版本、复现步骤、预期影响，以及在安全前提下的最小公式样例。请勿附带私人聊天、认证信息、浏览器配置文件或机密文档。
-
-Maintainers will acknowledge a complete report within 7 days and provide status updates at least every 14 days while it is being investigated. Timelines can vary with severity and dependency coordination.
-
-维护者将在 7 天内确认完整报告，并在调查期间至少每 14 天提供一次状态更新；具体修复时间取决于严重程度和第三方依赖协调情况。
+请仅在可信设备上使用桌面启动入口。本机其他进程可能通过调试接口访问客户端内容。完全退出客户端后连接结束。使用原快捷方式可避免添加调试参数。运行安装器前请核对校验值。

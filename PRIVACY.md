@@ -1,35 +1,16 @@
-# Privacy Policy / 隐私政策
+# Privacy / 隐私说明
 
-Effective date: 2026-08-09
+**Browser** reads supported chat pages to detect formula markup and selections. Clipboard conversion is local and starts on request. The extension stores preferences in browser storage. It has no telemetry.
 
-生效日期：2026-08-09
+**Codex** starts the installed client with local debugging. The launcher connects to the main page and adds a selection action. Copying processes the selected content locally. The package does not include a proxy, account database reader or chat archive.
 
-## English
+**Antigravity** uses local debugging, a helper process and local plugin settings. It stores preferences, registration data and backups under the current account. The MCP tools can open settings or change selection controls. Copying is local. Translation, polishing, summaries and explanations are optional. On request, the selected text is sent to the provider configured in NextAI Translator using the local configuration. The provider's data policy applies. Translation starts disabled on new installations.
 
-ChatFacet processes formulas and user-selected text locally inside the browser extension.
+**Desktop access** uses local endpoints. Other programs running on the same device may be able to access client content. Close the client fully to end the debugging session. Clipboard history and synchronization follow operating system settings.
 
-- **Data read:** formula-related DOM content on the explicitly supported AI chat sites listed in `manifest.json`; an eligible text selection is held temporarily in memory to preserve it while its copy control is open. Eligible native controls are inspected locally for toolbar placement.
-- **Purpose:** detect formulas, show local controls, normalize LaTeX, convert selected Unicode scientific scripts to Word rich text, and create clipboard content requested by the user.
-- **Data transfer:** no selected text, chat text, or formula is sent to the developer, an analytics service, or any external server. Formula conversion messages remain inside the extension between the content script and its service worker; selected text conversion stays in the content script.
-- **Storage:** recognition, copy, and site-specific ChatGPT and Gemini appearance preferences are saved in local extension storage. The extension does not sync those preferences or persist formulas or chat content.
-- **Fonts:** the typography feature uses system fonts and font files bundled in the extension.
-- **Clipboard:** the extension writes to the clipboard only after the user activates a copy control. It does not read clipboard contents.
-- **Telemetry and advertising:** none.
-- **Remote code:** none. Runtime code and the KaTeX dependency are bundled with the extension.
+## 简体中文
 
-Removing the extension deletes its extension storage according to the browser's normal behavior. Questions may be opened as a public GitHub issue only when they contain no private chat content. Security-sensitive reports must follow `SECURITY.md`.
-
-## 中文
-
-ChatFacet 仅在浏览器扩展内部本地处理公式和用户主动选择的文本。
-
-- **读取的数据：** `manifest.json` 明确列出的受支持 AI 聊天站点中的公式相关 DOM。选区工具条打开时，仅在内存中临时保留有效选区；扩展会在本地识别相关原生控件，以定位工具条。
-- **用途：** 识别公式、显示本地控件、规范化 LaTeX、将所选 Unicode 科学上下标转换为 Word 富文本，并生成用户主动请求的剪贴板内容。
-- **数据传输：** 所选文本、聊天文本和公式都不会发送给开发者、分析服务或任何外部服务器。公式转换消息只在扩展内容脚本与自身 service worker 之间传递；所选文本转换完全留在内容脚本内。
-- **数据存储：** 识别、复制，以及 ChatGPT 和 Gemini 各自的外观偏好保存在扩展的本地存储中。扩展不会同步这些设置，也不会持久化存储公式或聊天内容。
-- **字体：** 字体功能使用系统字体和扩展内置字体。
-- **剪贴板：** 仅在用户点击复制控件后写入剪贴板；扩展不读取剪贴板内容。
-- **遥测与广告：** 无。
-- **远程代码：** 无。运行时代码和 KaTeX 依赖均随扩展打包。
-
-移除扩展后，浏览器会按自身正常机制删除扩展存储。一般问题可在不包含私人聊天内容的前提下提交 GitHub Issue；涉及安全的信息必须按 `SECURITY.md` 私下报告。
+- 浏览器扩展读取支持站点的公式标记和选区，按需在本机转换剪贴板内容。偏好存放在浏览器内，无遥测功能。
+- Codex 启动器启用本机调试并在主页面加入复制操作。选区在本机处理。安装包不含代理、会话数据库读取器或对话归档功能。
+- Antigravity 使用本机调试接口和辅助进程，偏好、注册信息和备份保存在当前用户目录。MCP 工具可打开设置或切换划词功能。复制在本机进行。翻译默认关闭，主动调用翻译、润色、总结或解释时，会读取本机 NextAI Translator 配置并将选区发送给所选服务。数据处理遵循该服务的政策。
+- 桌面版使用本机接口，同机其他程序可能访问客户端内容。完全退出客户端后调试会话结束。剪贴板历史及同步由操作系统设置决定。

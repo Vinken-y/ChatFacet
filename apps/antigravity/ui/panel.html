@@ -1,0 +1,132 @@
+<section class="sf-panel" aria-label="ChatFacet">
+  <div class="sf-panel-top">
+    <header class="sf-panel-header">
+      <h1>ChatFacet</h1>
+    </header>
+  </div>
+  <div class="sf-panel-scroll">
+    <div class="sf-settings">
+      <div class="sf-settings-nav">
+        <div class="sf-tabs" role="tablist" aria-label="设置分类">
+          <button type="button" role="tab" aria-selected="true" aria-controls="sf-selection" data-category="selection">框内划词</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="sf-translation" data-category="translation">NextAI 翻译</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="sf-fonts" data-category="fonts">客户端字体</button>
+        </div>
+        <label class="sf-search">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+          <input type="search" data-settings-search aria-label="搜索设置" placeholder="搜索设置…">
+        </label>
+      </div>
+      <section class="sf-settings-card" id="sf-selection" role="tabpanel" aria-label="框内划词" data-group="selection">
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">复制到 Word</span><small>在聊天选区旁显示复制按钮，保留可编辑公式。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="复制到 Word" name="wordCopyEnabled"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">匹配 Word「正文」格式</span><small>粘贴时使用 Word 的正文样式。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="匹配 Word「正文」格式" name="matchWordFormatting"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">移除源文本加粗</span><small>复制时将加粗文字转为常规字重。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="移除源文本加粗" name="removeBoldFormatting"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">粗体着色</span><small>为回复正文的粗体改色，仅在 AGY 内显示。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="粗体着色" name="replyBoldColorEnabled"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">粗体颜色</span></span>
+          <div class="sf-row-control sf-color-controls" role="group" aria-label="粗体颜色">
+            <button type="button" class="sf-color-pill" data-color-preset="accent" aria-pressed="false" disabled>
+              <span class="sf-color-dot" aria-hidden="true"></span>强调色
+            </button>
+            <span class="sf-color-presets">
+              <button type="button" class="sf-color-swatch" data-color-preset="#52647a" style="--sf-swatch:#52647a" aria-label="灰蓝" title="灰蓝" aria-pressed="false" disabled></button>
+              <button type="button" class="sf-color-swatch" data-color-preset="#2457a6" style="--sf-swatch:#2457a6" aria-label="蓝色" title="蓝色" aria-pressed="false" disabled></button>
+              <button type="button" class="sf-color-swatch" data-color-preset="#3d7a64" style="--sf-swatch:#3d7a64" aria-label="青绿" title="青绿" aria-pressed="false" disabled></button>
+              <button type="button" class="sf-color-swatch" data-color-preset="#9a6b3c" style="--sf-swatch:#9a6b3c" aria-label="棕色" title="棕色" aria-pressed="false" disabled></button>
+              <button type="button" class="sf-color-swatch" data-color-preset="#6f5a8e" style="--sf-swatch:#6f5a8e" aria-label="紫色" title="紫色" aria-pressed="false" disabled></button>
+            </span>
+            <label class="sf-color-pill sf-custom-color" data-custom-color>
+              <span class="sf-color-dot" aria-hidden="true"></span>自定义
+              <input type="color" aria-label="自定义粗体颜色" name="replyBoldColor">
+            </label>
+          </div>
+        </div>
+      </section>
+      <section class="sf-settings-card" id="sf-translation" role="tabpanel" aria-label="NextAI 翻译" data-group="translation" hidden>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">启用 NextAI 翻译</span><small>在聊天选区旁显示翻译按钮，使用本机 NextAI 配置。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="启用 NextAI 翻译" name="translateEnabled"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">服务商与模型</span><small><span data-provider>正在读取配置…</span></small></span>
+          <span class="sf-row-control"><button type="button" class="sf-secondary" data-command="provider">刷新</button></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">默认模式</span><small>打开卡片时使用的处理方式。</small></span>
+          <span class="sf-row-control"><select name="translateDefaultMode" aria-label="默认模式"></select></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">目标语言</span><small>默认按源文本语种在中文与英文间切换。</small></span>
+          <span class="sf-row-control"><select name="translateTargetLang" aria-label="目标语言"></select></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">自动固定译文卡片</span><small>默认固定译文卡片，并在下次翻译时沿用已记住的位置。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="自动固定译文卡片" name="translateAutoPin"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">显示原文</span><small>在译文下方提供可展开的原文。</small></span>
+          <span class="sf-row-control"><input type="checkbox" role="switch" aria-label="显示原文" name="translateShowSource"></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">译文字号</span><small>窗内调整会自动保存，设为 0 时跟随 NextAI。</small></span>
+          <span class="sf-row-control"><span class="sf-number"><input name="translateFontSize" type="number" min="0" max="30" step="1" aria-label="译文字号"><span aria-hidden="true">px</span></span></span>
+        </div>
+        <div class="sf-row" data-setting-row>
+          <span class="sf-row-copy"><span class="sf-row-label">卡片宽度</span><small>调整译文卡片的默认宽度。</small></span>
+          <span class="sf-row-control"><span class="sf-number"><input name="translateCardWidth" type="number" min="300" max="750" step="1" aria-label="卡片宽度"><span aria-hidden="true">px</span></span></span>
+        </div>
+      </section>
+      <section class="sf-settings-card" id="sf-fonts" role="tabpanel" aria-label="客户端字体" data-group="fonts" hidden>
+        <div class="sf-font-row" data-setting-row>
+          <div class="sf-row-copy">
+            <span class="sf-row-label">界面与聊天</span><small>侧栏、设置、输入框和聊天正文。</small>
+            <samp class="sf-font-sample" data-font-role="interface">界面 Science 0123</samp>
+          </div>
+          <div class="sf-font-fields">
+            <label>英文字体<button type="button" class="sf-font-trigger" aria-label="界面与聊天英文字体" data-font-setting="interfaceFontEnglish" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+            <label>中文字体<button type="button" class="sf-font-trigger" aria-label="界面与聊天中文字体" data-font-setting="interfaceFontChinese" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+          </div>
+        </div>
+        <div class="sf-font-row" data-setting-row>
+          <div class="sf-row-copy">
+            <span class="sf-row-label">代码与编辑器</span><small>行内代码、代码预览和差异视图。</small>
+            <samp class="sf-font-sample" data-font-role="code">const 温度 = 298.15;</samp>
+          </div>
+          <div class="sf-font-fields">
+            <label>英文字体<button type="button" class="sf-font-trigger" aria-label="代码与编辑器英文字体" data-font-setting="codeFontEnglish" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+            <label>中文字体<button type="button" class="sf-font-trigger" aria-label="代码与编辑器中文字体" data-font-setting="codeFontChinese" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+          </div>
+        </div>
+        <div class="sf-font-row" data-setting-row>
+          <div class="sf-row-copy">
+            <span class="sf-row-label">内置终端</span><small>建议英文使用等宽字体，中文使用适合终端的字体。</small>
+            <samp class="sf-font-sample" data-font-role="terminal">$ echo 终端 Terminal</samp>
+          </div>
+          <div class="sf-font-fields">
+            <label>英文字体<button type="button" class="sf-font-trigger" aria-label="内置终端英文字体" data-font-setting="terminalFontEnglish" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+            <label>中文字体<button type="button" class="sf-font-trigger" aria-label="内置终端中文字体" data-font-setting="terminalFontChinese" aria-haspopup="dialog" aria-expanded="false" aria-controls="sf-font-menu" disabled><span>跟随客户端</span><i aria-hidden="true"></i></button></label>
+          </div>
+        </div>
+        <p class="sf-font-status" data-font-status role="status" hidden></p>
+      </section>
+      <p class="sf-empty" data-search-empty hidden>没有匹配的设置</p>
+    </div>
+    <div class="sf-status" data-status role="status"></div>
+  </div>
+  <div class="sf-font-menu" id="sf-font-menu" popover="auto" role="dialog" aria-label="选择字体">
+    <input type="search" aria-label="搜索字体" placeholder="搜索或输入字体名称" maxlength="120" autocomplete="off" data-font-search>
+    <div class="sf-font-options" role="listbox" aria-label="字体" data-font-options></div>
+  </div>
+</section>
